@@ -1,0 +1,40 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build package and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Lint all PHP files
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Build plugin package
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=woo-hitechpay-gateway/ \
+            -o "dist/woo-hitechpay-gateway-${GITHUB_REF_NAME}.zip" HEAD
+          ls -lh dist
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/woo-hitechpay-gateway-${GITHUB_REF_NAME}.zip" \
+            --title "HiTechPAY Payment Gateway for WooCommerce ${GITHUB_REF_NAME}" \
+            --notes "Phát hành bởi CI/CD của tổ chức hitechcloudvn.
+
+          Co-authored-by: pgt-vn <nguyenthanhan92f1@gmail.com>
+          Co-authored-by: agent-hitechcloud <agent-hitechcloud@users.noreply.github.com>" \
+            --generate-notes

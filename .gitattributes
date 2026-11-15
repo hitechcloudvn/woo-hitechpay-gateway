@@ -1,0 +1,5 @@
+# Loại trừ các tệp CI/CD khỏi gói phát hành (git archive)
+.github export-ignore
+.gitlab-ci.yml export-ignore
+.gitattributes export-ignore
+.claude export-ignore
