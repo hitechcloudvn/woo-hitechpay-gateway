@@ -239,7 +239,7 @@ class WC_Gateway_hitechpay extends WC_Payment_Gateway {
         <tr>
             <td></td>
             <td>
-                Để biết dữ liệu ngân hàng cho cột Bank Code, vui lòng tham khảo thêm: <a hrefhttps://docs.hitechpay.vn/api/bankcode.htmlks" title="xem định danh ngân hàng" target="_blank">https://docs.hitechpay.vn/api/bankcode.html</a>
+                Để biết dữ liệu ngân hàng cho cột Bank Code, vui lòng tham khảo thêm: <a href="https://docs.hitechpay.vn/api/bankcode.html" title="xem định danh ngân hàng" target="_blank">https://docs.hitechpay.vn/api/bankcode.html</a>
             </td>
         </tr>
         <?php
@@ -332,7 +332,7 @@ class WC_Gateway_hitechpay extends WC_Payment_Gateway {
             ?>
             <section class="hitechpay-payment-gateway-wrapper">
                 <div class="hitechpay-payment-gateway-notification">
-                    <img src="<?php echo esc_url(WOO_hitechpay_PLUGIN_URL . 'assets/images/caution.svg'); ?>" alt="Warning">
+                    <img src="<?php echo esc_url(WOO_HITECHPAY_PLUGIN_URL . 'assets/images/caution.svg'); ?>" alt="Warning">
                     <h2 class="notification-title">Chữ ký không hợp lệ</h2>
                     <p class="notification-content"><?php echo esc_html($message); ?></p>
                 </div>

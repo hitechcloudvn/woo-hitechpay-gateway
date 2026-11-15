@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name: HiTechPAY Payment Gateway for WooCommerce
+ * Plugin URI: https://github.com/hitechcloudvn/woo-hitechpay-gateway
  * Description: Tích hợp cổng thanh toán HiTechPAY với WooCommerce.
- * Version: 1.0
+ * Version: 1.0.0
  * Author: HiTechPAY by Pho Tue SoftWare Solutions JSC
  * Author URI: https://hitechpay.vn/
  * License: GPLv2 or later
@@ -28,7 +29,7 @@ function wc_hitechpay_gateway_init() {
     }
 
     // Include necessary files
-    require_once WC_hitechpay_GATEWAY_PLUGIN_DIR . 'includes/class-wc-gateway-hitechpay.php';
+    require_once WC_HITECHPAY_GATEWAY_PLUGIN_DIR . 'includes/class-wc-gateway-hitechpay.php';
 
     // Add the gateway to WooCommerce
     function wc_add_hitechpay_gateway($methods) {
@@ -69,8 +70,8 @@ function wc_hitechpay_gateway_init() {
     
     require_once plugin_dir_path(__FILE__) . 'includes/plugin-update-checker/plugin-update-checker.php';
 	
-  	if (class_exists('Puc_v4_Factory')) {
-    $myUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
+  	if (class_exists('Puc_v5p4_Factory')) {
+    $myUpdateChecker = Puc_v5p4_Factory::buildUpdateChecker(
         'https://package.hitechpay.vn/woocommerce/license/?action=get_metadata&slug=woo-hitechpay',
         __FILE__,
         'woo-hitechpay'
